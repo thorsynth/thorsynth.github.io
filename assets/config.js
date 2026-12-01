@@ -14,7 +14,7 @@ window.THORSYNTH = {
 
   // Timeline: ISO dates (end = optional). Deadlines are 23:59 UTC.
   timeline: [
-    { date: "2026-12-01", label: "Launch", text: "Challenge goes live, pre-registration opens on Codabench" },
+    { date: "2026-12-01", label: "Launch", text: "Challenge goes live, registration opens on Codabench" },
     { date: "2026-12-09", label: "Training data", text: "Training triplets released to teams with an approved DUA" },
     { date: "2027-01-13", label: "Validation", text: "Validation MRIs released, leaderboard opens" },
     { date: "2027-02-02", end: "2027-02-20", label: "Test", text: "Test phase, final submissions (format to be announced)" },

@@ -23,11 +23,11 @@
     ? `<a class="btn cta" href="${C.codabench}" target="_blank" rel="noopener">Register on Codabench</a>`
     : launched
     ? `<a class="btn cta" href="participate.html#register">How to register</a>`
-    : `<a class="btn cta" href="participate.html#register">Pre-registration opens ${fmt(T[0].date, { day: "numeric", month: "short" })}</a>`;
+    : `<a class="btn cta" href="participate.html#register">Registration opens ${fmt(T[0].date, { day: "numeric", month: "short" })}</a>`;
   const ann = next
     ? (launched
         ? `<b>${next.label}</b>: ${next.text.charAt(0).toLowerCase() + next.text.slice(1)} on <span class="nowrap">${fmt(next.date)}</span>. <a href="participate.html">Participant guide</a>`
-        : `Pre-registration opens on Codabench on <b class="nowrap">${fmt(T[0].date)}</b>. Data access requires a signed Data Use Agreement. <a href="participate.html#register">How to register</a>`)
+        : `Registration opens on Codabench on <b class="nowrap">${fmt(T[0].date)}</b>. Data access requires a signed Data Use Agreement. <a href="participate.html#register">How to register</a>`)
     : `ThorSynth 2027 is closed. Thank you to all participating teams.`;
   const header = `
     <div class="announce" role="note">${ann}</div>
