@@ -33,7 +33,7 @@
     <div class="announce" role="note">${ann}</div>
     <nav class="nav" aria-label="Main">
       <div class="wrap">
-        <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg?v=20261202" alt="" width="495" height="386"><img class="w" src="assets/title.svg?v=20261202" alt="ThorSynth" width="600" height="160"></a>
+        <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg?v=2026120202" alt="" width="495" height="386"><img class="w" src="assets/title.svg?v=2026120202" alt="ThorSynth" width="600" height="160"></a>
         <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <div class="links" id="links">${nav.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>
         ${regBtn}
@@ -43,7 +43,7 @@
     <footer class="foot">
       <div class="wrap">
         <div>
-          <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg?v=20261202" alt="" width="495" height="386"><img class="w" src="assets/title.svg?v=20261202" alt="ThorSynth" width="600" height="160"></a>
+          <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg?v=2026120202" alt="" width="495" height="386"><img class="w" src="assets/title.svg?v=2026120202" alt="ThorSynth" width="600" height="160"></a>
           <p style="margin-top:12px">Synthetic thoracic CT from 3T Dixon MRI. A challenge of the IEEE International Symposium on Biomedical Imaging 2027, Lausanne.</p>
         </div>
         <div><h4>Challenge</h4><a href="challenge.html">Task & tracks</a><a href="challenge.html#data">Data</a><a href="challenge.html#evaluation">Evaluation</a><a href="leaderboard.html">Leaderboard</a></div>
