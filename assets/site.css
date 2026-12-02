@@ -82,9 +82,9 @@ code { overflow-wrap: anywhere; }
 .links a:hover, .links a[aria-current=page] { color: #fff; background: #1a2766; }
 .links a[aria-current=page] { box-shadow: inset 0 -4px 0 var(--cyan); }
 .nav .btn { min-height: 40px; padding: 6px 16px; font-size: 15px; white-space: nowrap; flex: none; }
-@media (min-width: 1101px) { .links { flex-wrap: nowrap; } .links a { padding: 10px 10px; white-space: nowrap; } }
+@media (min-width: 1081px) { .links { flex-wrap: nowrap; } .links a { padding: 10px 10px; white-space: nowrap; } }
 .menu { display: none; margin-left: auto; background: none; border: 0; color: #fff; font: 600 16px var(--hf), sans-serif; min-height: 44px; padding: 0 10px; cursor: pointer; }
-@media (max-width: 1100px) {
+@media (max-width: 1080px) {
   .menu { display: block; }
   .links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; background: var(--night); padding: 8px max(5vw, 16px) 16px; border-bottom: 4px solid #1c2a78; }
   .nav.open .links { display: flex; }

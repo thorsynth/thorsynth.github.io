@@ -33,7 +33,7 @@
     <div class="announce" role="note">${ann}</div>
     <nav class="nav" aria-label="Main">
       <div class="wrap">
-        <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg" alt="" width="495" height="386"><img class="w" src="assets/title.svg" alt="ThorSynth" width="600" height="160"></a>
+        <a class="brand" href="index.html" aria-label="ThorSynth home"><img class="m" src="assets/logo-nograd.svg" alt="ThorSynth" width="495" height="386"></a>
         <button class="menu" aria-expanded="false" aria-controls="links">Menu</button>
         <div class="links" id="links">${nav.map(([k, h, l]) => `<a href="${h}"${k === page ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>
         ${regBtn}
