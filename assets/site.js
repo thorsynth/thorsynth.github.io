@@ -85,22 +85,22 @@
   document.querySelectorAll("[data-email]").forEach(el => { el.textContent = C.email; if (el.tagName === "A") el.href = "mailto:" + C.email; });
 
   /* ---------- level-bar timeline ---------- */
-  // Stops: past (solid), running (yellow), future (dashed placeholder). A "Today" stop is inserted when no phase is running.
-  const stateOf = (t, i) => {
-    const start = d(t.date), end = d(t.end || t.date);
-    if (today >= start && today <= end) return "now";
-    return today > end ? "done" : "future";
-  };
-  const running = T.some((t, i) => stateOf(t, i) === "now");
+  // Stops: past (solid), active (yellow), future (dashed placeholder).
+  // A phase stays active from its date until the next milestone starts; the last one until its own end date.
+  // Before the first milestone a "Today" stop (C.todayNote) is shown instead.
+  const lastStart = T.reduce((k, t, i) => (d(t.date) <= today ? i : k), -1);
+  const last = T[T.length - 1];
+  const cur = lastStart === T.length - 1 && today > d(last.end || last.date) ? T.length : lastStart;
+  const stateOf = t => { const i = T.indexOf(t); return i < cur ? "done" : i === cur ? "now" : "future"; };
   const todayStop = { date: today.toISOString().slice(0, 10), label: "Today", text: C.todayNote || "", today: true };
-  const withToday = running ? T.slice() : (() => { const k = T.findIndex(t => d(t.date) > today); const arr = T.slice(); arr.splice(k < 0 ? arr.length : k, 0, todayStop); return arr; })();
+  const withToday = cur < 0 ? [todayStop, ...T] : T.slice();
   const short = { day: "numeric", month: "short" };
 
   const tl = document.getElementById("timeline");
   if (tl) {
     tl.style.setProperty("--n", withToday.length);
     tl.innerHTML = withToday.map((t, i) => {
-      const st = t.today ? "now today" : stateOf(t, i);
+      const st = t.today ? "now today" : stateOf(t);
       const sameMonth = t.end && t.date.slice(0, 7) === t.end.slice(0, 7);
       const when = !t.end ? fmt(t.date, short) : sameMonth ? fmt(t.date, { day: "numeric" }) + "–" + fmt(t.end, short) : fmt(t.date, short) + "–" + fmt(t.end, short);
       return `<div class="stop ${st}">
@@ -121,7 +121,7 @@
   if (vt) {
     const F = { day: "numeric", month: "long", year: "numeric" };
     vt.innerHTML = withToday.map((t, i) => {
-      const st = t.today ? "now today" : ({ done: "past", now: "now", future: "future" })[stateOf(t, i)];
+      const st = t.today ? "now today" : ({ done: "past", now: "now", future: "future" })[stateOf(t)];
       return `<li class="${st}"><span class="dot" aria-hidden="true"></span><div class="d">${fmt(t.date, F)}${t.end ? "<br>– " + fmt(t.end, F) : ""}${t.tbc ? " (tbc)" : ""}</div><div><b>${t.label}</b><span class="t">${t.text}</span></div></li>`;
     }).join("");
   }
