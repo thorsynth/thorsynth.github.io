@@ -27,3 +27,9 @@ No build step: plain HTML, CSS and JavaScript.
 ## Publishing
 
 GitHub Pages, branch `main`, folder `/ (root)`. Changes reach `main` only through pull requests approved by the repository owner.
+
+## Browser cache
+
+CSS, JS and logo files are loaded with a version tag (`?v=YYYYMMDD`). After changing
+`assets/site.css`, `assets/site.js`, `assets/config.js` or a logo, update the tag in the
+HTML files (and in `site.js` for the logos) so browsers download the new version.
