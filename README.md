@@ -24,6 +24,8 @@ No build step: plain HTML, CSS and JavaScript.
 ## Editing
 
 - **Dates and links**: edit `assets/config.js` only. Timeline, countdown, announcement bar and buttons update from it.
+- **Notice for participants**: fill `notice` in `assets/config.js` (title, sub, text, link, `type` `"warning"` or `"info"`, `until` date). It appears above the title of every page and hides itself after `until`; set `notice: null` to remove it.
+- **Registration deadline**: `registrationEnd` in `assets/config.js`, shown in the participant guide, the rules and the live page.
 - **Links not public yet**: leave the value empty (`""`). The site shows the link as "coming soon" and makes it clickable as soon as a URL is filled in.
 - **Texts**: page texts come from the shared content document and are synced into the HTML files through pull requests.
 - **Live stats**: nothing to edit by hand. The workflow `Update Codabench stats` refreshes `data/codabench.json` every 6 hours; run it from the Actions tab to refresh now. It uses only public endpoints (`/api/competitions/18768/`, `/api/phases/<id>/get_leaderboard/`). If Codabench answers with something other than JSON, the run fails and the previous file stays in place.
