@@ -1,0 +1,35 @@
+name: Update Codabench stats
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # every 6 hours
+  workflow_dispatch:          # manual run (use this for the first test)
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch public data from Codabench
+        # CODABENCH_TOKEN is optional: leave the secret unset for public data only.
+        env:
+          CODABENCH_TOKEN: ${{ secrets.CODABENCH_TOKEN }}
+        run: python scripts/fetch_codabench.py data/codabench.json
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/codabench.json
+          # Ignore changes that only touch the timestamp
+          if git diff --cached --unified=0 | grep -E '^[+-] ' | grep -vq '"updated_at"'; then
+            git commit -m "Update Codabench stats"
+            git push
+          else
+            echo "No changes"
+          fi

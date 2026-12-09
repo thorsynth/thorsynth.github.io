@@ -10,11 +10,15 @@ No build step: plain HTML, CSS and JavaScript.
 | `index.html` | Home |
 | `challenge.html` | Motivation, task, tracks, data, evaluation |
 | `participate.html` | Participant guide |
-| `leaderboard.html` | Leaderboard preview (shows a notice until the validation phase starts) |
+| `live.html` | Live stats from Codabench: registered teams, phases, top 10 per track |
 | `rules.html` | Schedule, rules, data terms, awards, FAQ |
 | `organizers.html` | Organizing team and contacts |
 | `assets/config.js` | **All dates and links**: timeline, Codabench, Zenodo, GitHub, email |
-| `assets/site.js` | Shared header and footer, timeline, leaderboard, link handling |
+| `assets/site.js` | Shared header and footer, timeline, link handling |
+| `assets/live.js` | Renders `data/codabench.json` on the live page |
+| `data/codabench.json` | Snapshot of the public Codabench data, written by the GitHub Action |
+| `scripts/fetch_codabench.py` | Reads the public Codabench API and writes `data/codabench.json` |
+| `.github/workflows/codabench-stats.yml` | Runs the script every 6 hours and commits the JSON if it changed |
 | `assets/site.css` | Styles |
 
 ## Editing
@@ -22,7 +26,7 @@ No build step: plain HTML, CSS and JavaScript.
 - **Dates and links**: edit `assets/config.js` only. Timeline, countdown, announcement bar and buttons update from it.
 - **Links not public yet**: leave the value empty (`""`). The site shows the link as "coming soon" and makes it clickable as soon as a URL is filled in.
 - **Texts**: page texts come from the shared content document and are synced into the HTML files through pull requests.
-- **Leaderboard**: until the validation start date the page shows a notice. Add `#preview` to the page URL to see the board layout.
+- **Live stats**: nothing to edit by hand. The workflow `Update Codabench stats` refreshes `data/codabench.json` every 6 hours; run it from the Actions tab to refresh now. It uses only public endpoints (`/api/competitions/18768/`, `/api/phases/<id>/get_leaderboard/`). If Codabench answers with something other than JSON, the run fails and the previous file stays in place.
 
 ## Publishing
 

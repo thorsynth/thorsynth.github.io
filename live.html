@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThorSynth Live stats</title>
+<meta name="claude:search" content="A live stats page of a medical imaging challenge website, fed by data synced from Codabench. It shows registered teams, submission counts, the phase schedule with submission limits, and a top-10 standings board per track. Dark navy 8-bit style panels with a high-score table.">
+<meta name="description" content="ThorSynth live stats: registered teams, phases and standings synced from Codabench.">
+
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2026120203">
+<link rel="icon" type="image/svg+xml" href="assets/logo-nograd.svg?v=2026120202">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2026120203">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=Chakra+Petch:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2026120901">
+</head>
+<body data-page="live">
+<main>
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Live from Codabench</h1>
+      <p>Registered teams, phases and standings, fetched from the Codabench API and updated every six hours. For live results, check the official Codabench page.</p>
+      <div class="sync" id="sync"><span class="led" aria-hidden="true"></span><span id="sync-text">Loading data…</span></div>
+      <div class="btn-row"><a class="btn" data-link="codabench" href="#">Open the competition on Codabench <span class="arr">›</span></a></div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="head"><div><h2>At a glance</h2><p class="lede">Numbers as reported by Codabench at the last sync.</p></div></div>
+      <div class="grid g4" id="stats"></div>
+    </div>
+  </section>
+
+  <div class="steps-edge up" aria-hidden="true"></div>
+  <section class="band dark">
+    <div class="wrap">
+      <div class="head"><div><h2>Phases on Codabench</h2><p class="lede">Dates and submission limits as configured on the competition. All times UTC.</p></div><a href="rules.html#schedule">Full schedule ›</a></div>
+      <div class="scroll">
+        <table class="t ph-table stack">
+          <thead><tr><th>Phase</th><th>Status</th><th>Opens</th><th>Closes</th><th>Submissions</th><th class="n">Entries</th></tr></thead>
+          <tbody id="phases"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <div class="steps-edge" aria-hidden="true"></div>
+
+  <section class="band">
+    <div class="wrap" id="live-lb">
+      <div class="head" style="margin-bottom:18px">
+        <div><h2>Standings</h2><p class="lede">Top 10 of each track, in Codabench's leaderboard order.</p></div>
+      </div>
+      <div class="head" style="margin-bottom:18px">
+        <div class="tabs" role="group" aria-label="Track" id="tr-tabs"></div>
+        <div class="tabs" role="group" aria-label="Phase" id="ph-tabs"></div>
+      </div>
+      <div class="board scroll">
+        <div class="board-top"><span id="live-title">—</span><span class="small" id="live-count"></span></div>
+        <table class="t hs">
+          <thead id="live-head"></thead>
+          <tbody id="live-body"></tbody>
+        </table>
+      </div>
+      <p class="small" style="margin-top:12px">Fetched from the Codabench API every six hours. For live results, see the <a data-link="codabenchLeaderboard" href="#">official leaderboard on Codabench</a>.</p>
+    </div>
+  </section>
+
+</main>
+<script src="assets/config.js?v=2026120202"></script>
+<script src="assets/site.js?v=2026120901"></script>
+<script src="assets/live.js?v=2026120901"></script>
+</body>
+</html>
