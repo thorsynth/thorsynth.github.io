@@ -30,8 +30,11 @@
     const entries = P.reduce((n, p) => n + (p.status !== "Next" ? Math.max(0, ...p.tracks.map(t => t.total_entries)) : 0), 0);
 
     /* stat tiles */
+    const regEnd = (window.THORSYNTH || {}).registrationEnd ? new Date(window.THORSYNTH.registrationEnd + "T00:00:00Z") : null;
     const tiles = [
-      ["Teams registered", D.participants_count, "Codabench accounts that requested to join. Each team registers once, through its leader."],
+      ["Teams registered", D.participants_count, regEnd
+        ? (Date.now() <= regEnd.getTime() + DAY ? `Registration is open until ${fmtDate(regEnd)}, 23:59 UTC. Each team registers once, through its leader.` : `Registration closed on ${fmtDate(regEnd)}.`)
+        : "Codabench accounts that requested to join. Each team registers once, through its leader."],
       ["Submissions", D.submissions_count, D.submissions_count ? `${entries} on the public leaderboards.` : "None yet: submissions open with the validation phase."],
       ["Current phase", cur ? cur.name : "Between phases", cur ? `Until ${fmtDate(cur.end)}.` : nxt ? `${nxt.name} opens on ${fmtDate(nxt.start)}.` : "The challenge is closed.", true],
       firstOpen && firstOpen.status === "Next"

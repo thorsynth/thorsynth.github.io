@@ -54,6 +54,30 @@
     </footer>`;
   document.body.insertAdjacentHTML("afterbegin", header);
   document.body.insertAdjacentHTML("beforeend", footer);
+
+  /* ---------- participant notice (config.js > notice) ---------- */
+  // Rendered inside the hero (home) or the page header (inner pages), above the title.
+  const N = C.notice;
+  const host = document.querySelector(".hero .wrap > div, .page-head .wrap");
+  if (N && host && (!N.until || today <= d(N.until))) {
+    const box = document.createElement("div");
+    box.className = "notice " + (N.type === "info" ? "info" : "warning");
+    box.setAttribute("role", "status");
+    box.innerHTML = `<span class="n-lab"><i aria-hidden="true"></i><span></span></span>${N.sub ? '<span class="n-sub"></span>' : ""}${N.text ? '<span class="n-det"></span>' : ""}`;
+    box.querySelector(".n-lab span").textContent = N.title;
+    if (N.sub) box.querySelector(".n-sub").textContent = N.sub;
+    if (N.text) {
+      const det = box.querySelector(".n-det");
+      det.textContent = N.text + " ";
+      if (N.link && N.link.href) {
+        const a = document.createElement("a");
+        a.href = N.link.href; a.textContent = (N.link.label || "More") + " ›";
+        if (/^http/.test(N.link.href)) { a.target = "_blank"; a.rel = "noopener"; }
+        det.appendChild(a);
+      }
+    }
+    host.prepend(box);
+  }
   const navEl = document.querySelector(".nav");
   const menuBtn = document.querySelector(".menu");
   menuBtn.addEventListener("click", () => {
@@ -82,6 +106,7 @@
     const t = T.find(x => x.label === el.dataset.date);
     if (t) el.textContent = fmt(t.date) + (t.end ? " – " + fmt(t.end) : "");
   });
+  document.querySelectorAll("[data-regend]").forEach(el => { el.textContent = C.registrationEnd ? fmt(C.registrationEnd) : "the end of the validation phase"; });
   document.querySelectorAll("[data-email]").forEach(el => { el.textContent = C.email; if (el.tagName === "A") el.href = "mailto:" + C.email; });
 
   /* ---------- level-bar timeline ---------- */

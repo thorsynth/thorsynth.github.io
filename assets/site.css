@@ -351,3 +351,19 @@ a.more.soon, .more.soon, .go.soon { color: var(--ink-2); }
   .dark .stack tr { border-bottom-color: #1f2b70; }
   .live-empty { position: sticky; left: 0; width: calc(100vw - 2 * max(5vw, 16px) - 40px); text-align: center; }
 }
+
+/* participant notice (config.js > notice): callout above the page title */
+.notice { --nb: #e08a00; --nbg: #fff4d6; --nfg: #5a3a00; --nlink: #8a4b00;
+  display: grid; gap: 4px; max-width: 760px; margin: 0 0 26px; padding: 16px 20px 16px 22px;
+  background: var(--nbg); color: var(--nfg); border-left: 8px solid var(--nb);
+  box-shadow: 0 -4px 0 0 var(--nb), 4px 0 0 0 var(--nb), 0 4px 0 0 var(--nb), 8px 10px 0 0 rgba(5, 8, 32, .55); }
+.notice.info { --nb: var(--cyan); --nbg: #e6f7ff; --nfg: #0b2a4a; --nlink: var(--blue-d); }
+.notice .n-lab { display: flex; align-items: center; gap: 12px; font: var(--hw) calc(19px * var(--hs))/1.2 var(--hf), sans-serif; }
+.notice .n-lab i { flex: none; width: 12px; height: 12px; background: var(--nb); box-shadow: 0 0 0 0 var(--nb); animation: notice-pulse 1.8s ease-out infinite; }
+.notice .n-sub { padding-left: 24px; font: 600 13px "IBM Plex Mono", monospace; }
+.notice .n-det { padding-left: 24px; font-size: 14.5px; line-height: 1.5; }
+.notice .n-det a, .dark .notice .n-det a { color: var(--nlink); font-weight: 600; white-space: nowrap; }
+.page-head .notice { margin-bottom: 22px; }
+@keyframes notice-pulse { 0% { box-shadow: 0 0 0 0 rgba(224, 138, 0, .55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(224, 138, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .notice .n-lab i { animation: none; } }
+@media (max-width: 600px) { .notice { padding: 14px 16px; } .notice .n-sub, .notice .n-det { padding-left: 0; } }

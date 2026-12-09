@@ -9,13 +9,24 @@ window.THORSYNTH = {
   dataHost: "",                       // Zenodo record (restricted access, request + DUA): empty = "coming soon"
   github: "",                         // pre-processing, co-registration, helper scripts (and possibly baselines): empty = "coming soon"
   email: "info.thorsynth2027@unisr.it",
+  registrationEnd: "2027-02-01",       // last day to request to join on Codabench (end of validation, 23:59 UTC)
   isbi: "https://biomedicalimaging.org/2027/",
+  // Notice for participants, shown at the top of every page (above the title).
+  // type: "warning" (amber) or "info" (blue). Shown until the end of the day in `until` (UTC); set notice: null to hide it.
+  notice: {
+    type: "warning",
+    until: "2026-12-14",
+    title: "Training data release moved to 14 Dec",
+    sub: "Registration stays open until 1 Feb 2027",
+    text: "The training triplets will be available on 14 December 2026 instead of 9 December, to teams with an approved Data Use Agreement. All other dates are unchanged.",
+    link: { href: "rules.html#schedule", label: "See the full schedule" }
+  },
   todayNote: "Waiting for ISBI 2027 approval", // shown on the \"Today\" marker of the timeline
 
   // Timeline: ISO dates (end = optional). Deadlines are 23:59 UTC.
   timeline: [
-    { date: "2026-12-01", label: "Launch", text: "Challenge goes live, registration opens on Codabench" },
-    { date: "2026-12-09", label: "Training data", text: "Training triplets released to teams with an approved DUA" },
+    { date: "2026-12-01", label: "Launch", text: "Challenge goes live, registration opens on Codabench (open until 1 Feb)" },
+    { date: "2026-12-14", label: "Training data", text: "Training triplets released to teams with an approved DUA" },
     { date: "2027-01-13", label: "Validation", text: "Validation MRIs released, leaderboard opens" },
     { date: "2027-02-02", end: "2027-02-20", label: "Test", text: "Test phase, final submissions (format to be announced)" },
     { date: "2027-02-22", label: "Results", text: "Final ranking sent to participants" },
