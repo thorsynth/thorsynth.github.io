@@ -1,0 +1,291 @@
+{
+  "updated_at": "2026-12-09T14:58:35+00:00",
+  "source": "https://www.codabench.org/api/competitions/18768/",
+  "competition": {
+    "id": 18768,
+    "title": "ThorSynth: Synthetic thoracic CT from 3T Dixon MRI",
+    "url": "https://www.codabench.org/competitions/18768/"
+  },
+  "participants_count": 28,
+  "submissions_count": 0,
+  "current_phase": null,
+  "next_phase": "Open training",
+  "phases": [
+    {
+      "id": 31685,
+      "name": "Registration",
+      "start": "2026-12-01T00:00:00Z",
+      "end": "2026-12-09T00:00:00Z",
+      "status": "Previous",
+      "is_final": false,
+      "submissions_open": false,
+      "max_submissions_per_day": 1,
+      "max_submissions_total": 1,
+      "tracks": [
+        {
+          "task_id": 37378,
+          "name": "Track 1 (Br40)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        },
+        {
+          "task_id": 37379,
+          "name": "Track 2 (Bl60)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        }
+      ]
+    },
+    {
+      "id": 31686,
+      "name": "Open training",
+      "start": "2026-12-10T00:00:00Z",
+      "end": "2027-01-12T00:00:00Z",
+      "status": "Next",
+      "is_final": false,
+      "submissions_open": false,
+      "max_submissions_per_day": 1,
+      "max_submissions_total": 1,
+      "tracks": [
+        {
+          "task_id": 37378,
+          "name": "Track 1 (Br40)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        },
+        {
+          "task_id": 37379,
+          "name": "Track 2 (Bl60)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        }
+      ]
+    },
+    {
+      "id": 31687,
+      "name": "Validation",
+      "start": "2027-01-13T00:00:00Z",
+      "end": "2027-02-01T00:00:00Z",
+      "status": "Next",
+      "is_final": false,
+      "submissions_open": true,
+      "max_submissions_per_day": 2,
+      "max_submissions_total": 1000,
+      "tracks": [
+        {
+          "task_id": 37378,
+          "name": "Track 1 (Br40)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        },
+        {
+          "task_id": 37379,
+          "name": "Track 2 (Bl60)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        }
+      ]
+    },
+    {
+      "id": 31688,
+      "name": "Test",
+      "start": "2027-02-02T00:00:00Z",
+      "end": "2027-02-20T00:00:00Z",
+      "status": "Next",
+      "is_final": false,
+      "submissions_open": true,
+      "max_submissions_per_day": 1,
+      "max_submissions_total": 2,
+      "tracks": [
+        {
+          "task_id": 37380,
+          "name": "Track 1 (Br40)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        },
+        {
+          "task_id": 37381,
+          "name": "Track 2 (Bl60)",
+          "columns": [
+            {
+              "key": "mae",
+              "title": "MAE (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "abs_me",
+              "title": "|ME| (HU)",
+              "sorting": "asc"
+            },
+            {
+              "key": "ssim",
+              "title": "SSIM",
+              "sorting": "desc"
+            },
+            {
+              "key": "n_cases",
+              "title": "Cases",
+              "sorting": "desc"
+            }
+          ],
+          "total_entries": 0,
+          "top": []
+        }
+      ]
+    }
+  ]
+}

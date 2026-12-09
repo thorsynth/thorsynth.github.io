@@ -14,7 +14,7 @@
     ["home", "index.html", "Home"],
     ["challenge", "challenge.html", "Challenge & data"],
     ["participate", "participate.html", "Participant guide"],
-    ["leaderboard", "leaderboard.html", "Leaderboard"],
+    ["live", "live.html", "Live"],
     ["rules", "rules.html", "Rules & FAQ"],
     ["organizers", "organizers.html", "Organizers"]
   ];
@@ -46,7 +46,7 @@
           <a class="brand" href="index.html"><img class="m" src="assets/logo-nograd.svg?v=2026120202" alt="" width="495" height="386"><img class="w" src="assets/title.svg?v=2026120202" alt="ThorSynth" width="600" height="160"></a>
           <p style="margin-top:12px">Synthetic thoracic CT from 3T Dixon MRI. A challenge of the IEEE International Symposium on Biomedical Imaging 2027, Lausanne.</p>
         </div>
-        <div><h4>Challenge</h4><a href="challenge.html">Task & tracks</a><a href="challenge.html#data">Data</a><a href="challenge.html#evaluation">Evaluation</a><a href="leaderboard.html">Leaderboard</a></div>
+        <div><h4>Challenge</h4><a href="challenge.html">Task & tracks</a><a href="challenge.html#data">Data</a><a href="challenge.html#evaluation">Evaluation</a><a href="live.html">Live stats</a></div>
         <div><h4>Take part</h4><a href="participate.html">Participant guide</a><a href="participate.html#submission">Submission format</a><a href="rules.html">Rules & FAQ</a>${C.codabench ? `<a href="${C.codabench}" target="_blank" rel="noopener">Codabench page</a>` : `<span class="soon-f">Codabench page · coming soon</span>`}</div>
         <div><h4>Contact</h4><a href="mailto:${C.email}">${C.email}</a>${C.github ? `<a href="${C.github}" target="_blank" rel="noopener">Scripts on GitHub</a>` : `<span class="soon-f">Scripts on GitHub · coming soon</span>`}<a href="${C.isbi}" target="_blank" rel="noopener">ISBI 2027</a></div>
       </div>
@@ -137,33 +137,4 @@
     });
     box.appendChild(b);
   });
-
-  /* ---------- leaderboard preview ---------- */
-  const lb = document.getElementById("lb");
-  // Before the validation phase the board is replaced by a notice. Add #preview to the URL to see the board anyway.
-  const locked = document.getElementById("lb-locked");
-  const valStart = T.find(t => t.label === "Validation");
-  if (lb && locked && valStart && today < d(valStart.date) && location.hash !== "#preview") {
-    locked.hidden = false;
-    lb.hidden = true;
-  }
-  if (lb) {
-    // Example rows to show the layout only. Replace with an export of the Codabench leaderboard.
-    const rows = {
-      "br40-val": [["Example team A", 1.3, 58.2, 3.1, .861], ["Example team B", 2.0, 61.7, 4.4, .853], ["Baseline (organizers)", 3.0, 66.9, 6.8, .842], ["Example team C", 3.7, 70.4, 7.9, .829]],
-      "bl60-val": [["Example team B", 1.3, 88.5, 5.2, .781], ["Example team A", 1.7, 90.1, 6.0, .776], ["Baseline (organizers)", 3.0, 97.3, 9.4, .762], ["Example team D", 4.0, 109.8, 12.6, .731]],
-      "br40-test": [], "bl60-test": []
-    };
-    let tr = "br40", ph = "val";
-    const draw = () => {
-      const r = rows[`${tr}-${ph}`];
-      document.getElementById("lb-title").textContent = (tr === "br40" ? "Track 1 · Br40" : "Track 2 · Bl60") + " — " + (ph === "val" ? "Validation" : "Test");
-      document.getElementById("lb-body").innerHTML = r.length
-        ? r.map((x, i) => `<tr${/Baseline/.test(x[0]) ? ' class="me"' : ""}><td data-l="Rank"><span class="rk rk${i + 1}">${i + 1}</span></td><td data-l="Team" class="team">${x[0].replace(" (organizers)", "")}${/Baseline/.test(x[0]) ? '<span class="pill">organizers</span>' : ""}</td><td class="n" data-l="Avg. rank">${x[1].toFixed(1)}</td><td class="n" data-l="MAE (HU) ↓">${x[2].toFixed(1)}</td><td class="n" data-l="|ME| (HU) ↓">${x[3].toFixed(1)}</td><td class="n" data-l="SSIM ↑">${x[4].toFixed(3)}</td></tr>`).join("")
-        : `<tr class="empty"><td colspan="6">How test-phase results are published will be announced later. Final ranking: ${fmt((T.find(t => t.label === "Results") || {}).date || "2027-02-22")}.</td></tr>`;
-    };
-    lb.querySelectorAll("[data-tr]").forEach(b => b.addEventListener("click", () => { tr = b.dataset.tr; lb.querySelectorAll("[data-tr]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
-    lb.querySelectorAll("[data-ph]").forEach(b => b.addEventListener("click", () => { ph = b.dataset.ph; lb.querySelectorAll("[data-ph]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }));
-    draw();
-  }
 }
