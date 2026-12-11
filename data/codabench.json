@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-10T07:42:17+00:00",
+  "updated_at": "2026-12-11T05:57:54+00:00",
   "source": "https://www.codabench.org/api/competitions/18768/",
   "competition": {
     "id": 18768,
     "title": "ThorSynth: Synthetic thoracic CT from 3T Dixon MRI",
     "url": "https://www.codabench.org/competitions/18768/"
   },
-  "participants_count": 30,
+  "participants_count": 35,
   "submissions_count": 0,
   "current_phase": "Launch Phase",
   "next_phase": "Open training",
