@@ -17,7 +17,7 @@
     <div class="wrap">
       <h1>Challenge & data</h1>
       <p>What you synthesise, from which images, and how the result is scored.</p>
-      <nav class="toc" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#task">Task</a><a href="#tracks">Tracks</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a></nav>
+      <nav class="toc" aria-label="On this page"><a href="#motivation">Motivation</a><a href="#task">Task</a><a href="#tracks">Tracks</a><a href="#data">Data</a><a href="#registration">Registration</a><a href="#evaluation">Evaluation</a></nav>
     </div>
   </header>
 
@@ -33,7 +33,7 @@
     <div class="sec" id="task">
       <h2>Task</h2>
       <div>
-        <p>Generate a <b>synthetic chest CT (sCT)</b> from a <b>3T Dixon MRI</b> of the thorax. The reference standard is <b>photon-counting CT (PCCT)</b>, registered to the MRI geometry and resampled to 1 mm isotropic resolution.</p>
+        <p>Generate a <b>synthetic chest CT (sCT)</b> from a <b>3T Dixon MRI</b> of the thorax. The reference standard is <b>photon-counting CT (PCCT)</b>, registered to the MRI geometry and resampled to 1 mm isotropic resolution (see <a href="#registration">Registration</a>).</p>
         <div class="flow" role="img" aria-label="Pipeline: 3T Dixon MRI goes into your model, which outputs a synthetic CT for the Br40 and the Bl60 kernel">
           <div class="px node"><div class="kicker">Input</div><h3>3T Dixon MRI</h3><div class="small">Thorax, arbitrary intensity units</div></div>
           <div class="arrow" aria-hidden="true"></div>
@@ -65,11 +65,11 @@
       <h2>Data</h2>
       <div>
         <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>1 mm isotropic</li><li>.nii.gz</li></ul>
-        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). CTs are registered to the MRI geometry. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
+        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training CTs are aligned to the MRI geometry. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
         <div class="split" role="img" aria-label="Approximate split: 120 training, 15 validation, 45 test cases"><div class="tr">Training ~120</div><div class="va">15</div><div class="te">Test ~45</div></div>
         <div class="legend"><span>Proportions use the mid-point of each range</span></div>
         <div class="grid g3" style="gap:22px">
-          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI + both CTs + body mask</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
+          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (all Dixon contrasts), both CTs aligned and native, rigid transforms, masks, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
           <article class="px pane"><div class="kicker">Validation</div><div class="big">~15</div><dl class="spec"><dt>You get</dt><dd>MRI only</dd><dt>Release</dt><dd class="nowrap" data-date="Validation"></dd></dl></article>
           <article class="px pane"><div class="kicker">Test</div><div class="big">40–50</div><dl class="spec"><dt>You get</dt><dd>To be announced</dd><dt>Release</dt><dd data-date="Test"></dd></dl></article>
         </div>
@@ -77,11 +77,36 @@
       </div>
     </div>
 
+    <div class="sec" id="registration">
+      <h2>Registration</h2>
+      <div>
+        <p>No perfectly aligned CT exists for a thoracic MRI. MRI and CT are both acquired in a single inspiratory breath-hold, but some non-rigid misalignment remains (inspiration depth, cardiac motion, positioning).</p>
+        <h3>Training data, dataset v1.0</h3>
+        <ul class="clean">
+          <li>Br40 and Bl60 CTs are <b>rigidly aligned</b> to the MRI (the MRI is the fixed image) and resampled to 1 mm isotropic. The same rigid transform is applied to both kernels.</li>
+          <li><b>Native CTs and the rigid transforms</b> are also provided, so you can run your own registration from the original images without double resampling.</li>
+          <li>Areas outside the CT field of view are set to −1024 HU and marked by a <b>CT field-of-view mask</b>. The <b>body mask</b> is derived from the MRI.</li>
+          <li>The MRI is not modified: it is identical in format to the validation and test inputs. All Dixon contrasts are provided.</li>
+          <li>A metadata file lists, for each case, the acquisition details such as the MRI–CT interval and the Dixon contrasts.</li>
+        </ul>
+        <h3 style="margin-top:24px">Dataset v1.1, before the validation phase</h3>
+        <p>An organizer-provided deformable registration (method, parameters and deformed training CTs) will be released as dataset v1.1 before the validation phase opens. The same pipeline is used to build the validation and test reference CTs. The release date is announced on the Codabench forum.</p>
+        <h3 style="margin-top:24px">Your choices</h3>
+        <ul class="clean">
+          <li>You are free to use <b>any registration</b> to build your training pairs, or none. State the one you used in your method description.</li>
+          <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input MRI</b>: size, spacing, origin and direction.</li>
+          <li>The pre-processing code (including the rigid registration) and the evaluation code are public, so you can regenerate the training data and compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+
     <div class="sec" id="evaluation">
       <h2>Evaluation</h2>
       <div>
-        <h3>Global metrics</h3>
-        <p>Computed separately for each track on the full HU range: inside the body mask for Track 1 and inside the lung mask for Track 2.</p>
+        <h3>Reference CTs</h3>
+        <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>two deformable registrations (DIR A and DIR B)</b>, whose methods and parameters are public. Each metric is computed against both references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
+        <h3 style="margin-top:28px">Global metrics</h3>
+        <p>Computed separately for each track on the full HU range: inside the body mask for Track 1 and inside the lung mask for Track 2, only where the two references agree (confidence mask).</p>
         <div class="grid g3" style="gap:20px">
           <div class="px metric"><div class="abbr">MAE</div><p>Mean absolute error in HU, voxel-wise accuracy</p><span class="dir">lower is better</span></div>
           <div class="px metric"><div class="abbr">ME</div><p>Mean signed error in HU, systematic bias (ranked on its absolute value)</p><span class="dir">closer to 0 is better</span></div>
@@ -89,10 +114,11 @@
         </div>
         <p class="small" style="margin-top:14px">PSNR and the Pearson correlation of HU values are reported for reference only and do not enter the ranking.</p>
         <h3 style="margin-top:32px">Region-of-interest metrics</h3>
-        <p>For each region, the HU distribution of the synthetic CT is compared with the reference through the absolute difference of the regional mean and of the 10th, 50th and 90th percentiles. Regions are drawn from the tissues that carry the opportunistic biomarkers; they are segmented by the organizers on the reference CT and never released.</p>
+        <p>For each region, the HU distribution of the synthetic CT is compared with the reference through the absolute difference of the regional mean and of the 10th, 50th and 90th percentiles. Regions are drawn from the tissues that carry the opportunistic biomarkers. They are segmented by the organizers on both reference CTs, keeping only voxels that belong to the structure in both, and are never released. ROI metrics also include a variant that does not depend on registration: the sCT and the real CT are segmented independently and their HU distributions are compared. You do not need to produce any segmentation.</p>
         <ul class="chips"><li>Lung parenchyma</li><li>Ascending aorta</li><li>Thymus</li><li>Bone</li><li>Adipose tissue</li><li>Skeletal muscle</li></ul>
         <h3 style="margin-top:28px">Ranking</h3>
-        <p>For each track, teams are ranked on every metric; the final position is the <b>aggregated rank</b> across metrics. Weights and tie-breaking rules are published before the validation phase. Further analyses, such as agreement on clinical biomarkers, are reported in the challenge paper and do not affect the ranking.</p>
+        <p>For each track, teams are ranked on every metric; the final position is the <b>aggregated rank</b> across metrics. Teams whose scores differ by less than the disagreement between the two references are ranked as <b>tied</b>, using a bootstrap over patients. Metric weights and the exact tie rules are published before the validation phase. Further analyses, such as agreement on clinical biomarkers, are reported in the challenge paper and do not affect the ranking.</p>
+        <p class="note warn" style="margin-top:20px"><b>Known limitation.</b> The reference is a registered CT, not a perfect ground truth: residual registration errors are expected, especially at the pleura, diaphragm and heart borders. Averaging over two references, the confidence mask, the registration-free ROI variant and the tie rule limit their effect on the ranking. The challenge paper will report whether the ranking depends on the reference used.</p>
       </div>
     </div>
   </div></section>
