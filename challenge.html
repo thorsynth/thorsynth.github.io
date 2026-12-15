@@ -69,7 +69,7 @@
         <div class="split" role="img" aria-label="Approximate split: 120 training, 15 validation, 45 test cases"><div class="tr">Training ~120</div><div class="va">15</div><div class="te">Test ~45</div></div>
         <div class="legend"><span>Proportions use the mid-point of each range</span></div>
         <div class="grid g3" style="gap:22px">
-          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (Dixon water image), both CTs rigidly aligned, MRI mask, common mask, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
+          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (Dixon water image), both CTs rigidly aligned, MRI mask, overlap mask, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
           <article class="px pane"><div class="kicker">Validation</div><div class="big">~15</div><dl class="spec"><dt>You get</dt><dd>MRI and MRI mask</dd><dt>Release</dt><dd class="nowrap" data-date="Validation"></dd></dl></article>
           <article class="px pane"><div class="kicker">Test</div><div class="big">40–50</div><dl class="spec"><dt>You get</dt><dd>To be announced</dd><dt>Release</dt><dd data-date="Test"></dd></dl></article>
         </div>
@@ -85,15 +85,15 @@
         <ul class="clean">
           <li>Br40 and Bl60 CTs are <b>rigidly aligned</b> to the MRI (the MRI is the fixed image) and resampled onto the <b>native MRI grid</b> (about 0.86 × 0.86 × 3 mm). The same rigid transform is applied to both kernels. The data are not resampled to 1 mm; you may resample them for training.</li>
           <li>Before resampling, each CT is low-pass filtered in its native space (<b>anti-aliasing</b>), so that the much finer CT detail does not fold into spurious noise on the coarser MRI grid. Bl60 is resampled from its own native grid.</li>
-          <li>Everything you receive as model input is derived from the <b>MRI only</b> and prepared identically for training, validation and test: the Dixon <b>water</b> image, cropped around the body (20 mm margin) with unchanged intensities (no masking, bias-field correction or normalisation), and an <b>MRI mask</b> (body within the MRI field of view).</li>
-          <li>A <b>common mask</b>, training only, marks where both MRI and CT have valid data (body on both, within both fields of view, without the CT table). Outside it the CTs are set to −1024 HU. Use it to restrict your loss.</li>
+          <li>Everything you receive as model input is derived from the <b>MRI only</b> and prepared identically for training, validation and test: the Dixon <b>water</b> image, cropped around the body (20 mm margin) with unchanged intensities (no masking, bias-field correction or normalisation), and an <b>MRI mask</b> (<code>mri_mask</code>: body within the MRI field of view).</li>
+          <li>An <b>overlap mask</b> (<code>overlap_mask</code>), training only, marks where both MRI and CT have valid data (body on both, within both fields of view, without the CT table). Outside it the CTs are set to −1024 HU. Use it to restrict your loss.</li>
           <li>A metadata file lists, for each case, acquisition details such as the MRI–CT interval.</li>
         </ul>
         <h3 style="margin-top:24px">Deformable registration</h3>
         <p>No deformed training CTs are released. The public pre-processing code includes a recommended deformable registration (elastix B-spline, adapted from SynthRAD2025) that you can run on the training data if you want deformably aligned pairs.</p>
         <h3 style="margin-top:24px">Your choices</h3>
         <ul class="clean">
-          <li>You are free to use <b>any registration</b> to build your training pairs, or none. State the one you used in your method description.</li>
+          <li>You are free to use <b>any registration</b> to build your training pairs, or none, starting from the released rigid pairs. The public code includes a ready-to-use deformable example and practical notes. State the registration you used in your method description.</li>
           <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input MRI</b>: size, spacing, origin and direction.</li>
           <li>The pre-processing code (rigid registration, anti-aliasing and the recommended deformable registration) is public, so you can see exactly how the training pairs were built. The evaluation code will follow, so you can compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
         </ul>
@@ -106,7 +106,7 @@
         <h3>Reference CTs</h3>
         <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>two deformable registrations (DIR A and DIR B)</b>, whose methods and parameters are published after the test phase. Each metric is computed against both references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
         <h3 style="margin-top:28px">Global metrics</h3>
-        <p>Computed separately for each track on the full HU range: inside the common MRI/CT body mask for Track 1 and inside the lung mask for Track 2, only where the two references agree (confidence mask).</p>
+        <p>Computed separately for each track on the full HU range: inside the overlap of the MRI and reference CT body masks for Track 1 and inside the lung mask for Track 2, only where the two references agree (confidence mask).</p>
         <div class="grid g3" style="gap:20px">
           <div class="px metric"><div class="abbr">MAE</div><p>Mean absolute error in HU, voxel-wise accuracy</p><span class="dir">lower is better</span></div>
           <div class="px metric"><div class="abbr">ME</div><p>Mean signed error in HU, systematic bias (ranked on its absolute value)</p><span class="dir">closer to 0 is better</span></div>
