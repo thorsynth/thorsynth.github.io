@@ -33,7 +33,7 @@
     <div class="sec" id="task">
       <h2>Task</h2>
       <div>
-        <p>Generate a <b>synthetic chest CT (sCT)</b> from a <b>3T Dixon MRI</b> of the thorax. The reference standard is <b>photon-counting CT (PCCT)</b>, registered to the MRI geometry and resampled to 1 mm isotropic resolution (see <a href="#registration">Registration</a>).</p>
+        <p>Generate a <b>synthetic chest CT (sCT)</b> from a <b>3T Dixon MRI</b> of the thorax. The reference standard is <b>photon-counting CT (PCCT)</b>, registered to the MRI and resampled onto the native MRI grid (see <a href="#registration">Registration</a>).</p>
         <div class="flow" role="img" aria-label="Pipeline: 3T Dixon MRI goes into your model, which outputs a synthetic CT for the Br40 and the Bl60 kernel">
           <div class="px node"><div class="kicker">Input</div><h3>3T Dixon MRI</h3><div class="small">Thorax, arbitrary intensity units</div></div>
           <div class="arrow" aria-hidden="true"></div>
@@ -64,12 +64,12 @@
     <div class="sec" id="data">
       <h2>Data</h2>
       <div>
-        <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>1 mm isotropic</li><li>.nii.gz</li></ul>
-        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training CTs are aligned to the MRI geometry. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
+        <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>Native MRI grid</li><li>.nii.gz</li></ul>
+        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training CTs are rigidly aligned to the MRI, on the MRI grid. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
         <div class="split" role="img" aria-label="Approximate split: 120 training, 15 validation, 45 test cases"><div class="tr">Training ~120</div><div class="va">15</div><div class="te">Test ~45</div></div>
         <div class="legend"><span>Proportions use the mid-point of each range</span></div>
         <div class="grid g3" style="gap:22px">
-          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (all Dixon contrasts), both CTs aligned and native, rigid transforms, masks, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
+          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (Dixon water image), both CTs aligned and native, rigid transforms, body mask, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
           <article class="px pane"><div class="kicker">Validation</div><div class="big">~15</div><dl class="spec"><dt>You get</dt><dd>MRI only</dd><dt>Release</dt><dd class="nowrap" data-date="Validation"></dd></dl></article>
           <article class="px pane"><div class="kicker">Test</div><div class="big">40–50</div><dl class="spec"><dt>You get</dt><dd>To be announced</dd><dt>Release</dt><dd data-date="Test"></dd></dl></article>
         </div>
@@ -81,21 +81,22 @@
       <h2>Registration</h2>
       <div>
         <p>No perfectly aligned CT exists for a thoracic MRI. MRI and CT are both acquired in a single inspiratory breath-hold, but some non-rigid misalignment remains (inspiration depth, cardiac motion, positioning).</p>
-        <h3>Training data, dataset v1.0</h3>
+        <h3>Training data</h3>
         <ul class="clean">
-          <li>Br40 and Bl60 CTs are <b>rigidly aligned</b> to the MRI (the MRI is the fixed image) and resampled to 1 mm isotropic. The same rigid transform is applied to both kernels.</li>
+          <li>Br40 and Bl60 CTs are <b>rigidly aligned</b> to the MRI (the MRI is the fixed image) and resampled onto the <b>native MRI grid</b> (about 0.86 × 0.86 × 3 mm). The same rigid transform is applied to both kernels. The data are not resampled to 1 mm; you may resample them for training.</li>
+          <li>Before resampling, each CT is low-pass filtered in its native space (<b>anti-aliasing</b>), so that the much finer CT detail does not fold into spurious noise on the coarser MRI grid. Bl60 is resampled from its own native grid.</li>
           <li><b>Native CTs and the rigid transforms</b> are also provided, so you can run your own registration from the original images without double resampling.</li>
-          <li>Areas outside the CT field of view are set to −1024 HU and marked by a <b>CT field-of-view mask</b>. The <b>body mask</b> is derived from the MRI.</li>
-          <li>The MRI is not modified: it is identical in format to the validation and test inputs. All Dixon contrasts are provided.</li>
-          <li>A metadata file lists, for each case, the acquisition details such as the MRI–CT interval and the Dixon contrasts.</li>
+          <li>One <b>body mask</b> per case marks where both images have valid data: the body on the MRI and on the CT, within the field of view of both. Outside it the CTs are set to −1024 HU and the MRI to 0.</li>
+          <li>MRI intensities are not modified (no bias-field correction or normalisation). The Dixon <b>water</b> image is provided.</li>
+          <li>A metadata file lists, for each case, acquisition details such as the MRI–CT interval.</li>
         </ul>
-        <h3 style="margin-top:24px">Dataset v1.1, before the validation phase</h3>
-        <p>An organizer-provided deformable registration (method, parameters and deformed training CTs) will be released as dataset v1.1 before the validation phase opens. The same pipeline is used to build the validation and test reference CTs. The release date is announced on the Codabench forum.</p>
+        <h3 style="margin-top:24px">Deformable registration</h3>
+        <p>No deformed training CTs are released. The public pre-processing code includes a recommended deformable registration (elastix B-spline, adapted from SynthRAD2025) that you can run on the training data if you want deformably aligned pairs.</p>
         <h3 style="margin-top:24px">Your choices</h3>
         <ul class="clean">
           <li>You are free to use <b>any registration</b> to build your training pairs, or none. State the one you used in your method description.</li>
           <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input MRI</b>: size, spacing, origin and direction.</li>
-          <li>The pre-processing code (including the rigid registration) and the evaluation code are public, so you can regenerate the training data and compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
+          <li>The pre-processing code (rigid registration, anti-aliasing and the recommended deformable registration) is public, so you can regenerate the training data. The evaluation code will follow, so you can compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -104,7 +105,7 @@
       <h2>Evaluation</h2>
       <div>
         <h3>Reference CTs</h3>
-        <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>two deformable registrations (DIR A and DIR B)</b>, whose methods and parameters are public. Each metric is computed against both references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
+        <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>two deformable registrations (DIR A and DIR B)</b>, whose methods and parameters are published after the test phase. Each metric is computed against both references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
         <h3 style="margin-top:28px">Global metrics</h3>
         <p>Computed separately for each track on the full HU range: inside the body mask for Track 1 and inside the lung mask for Track 2, only where the two references agree (confidence mask).</p>
         <div class="grid g3" style="gap:20px">
