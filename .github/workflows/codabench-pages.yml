@@ -1,0 +1,66 @@
+name: Codabench pages
+
+# Pull request touching codabench/: dry run, and a comment listing the Codabench pages that will change.
+# Merge into main: the changed pages are pushed to Codabench (needs the CODABENCH_PUSH_TOKEN secret).
+on:
+  pull_request:
+    paths:
+      - "codabench/**"
+  push:
+    branches: [main]
+    paths:
+      - "codabench/pages/**"
+      - "codabench/competition.yaml"
+      - "codabench/push_pages.py"
+  workflow_dispatch:   # re-run the publish step by hand, e.g. after a Codabench anti-bot failure
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: codabench-pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry run against the live competition (public API, no token)
+        run: python codabench/push_pages.py --summary summary.md
+      - name: Comment on the pull request
+        continue-on-error: true   # no write permission on PRs from forks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment "${{ github.event.pull_request.number }}" --repo "${{ github.repository }}" \
+            --edit-last --create-if-none --body-file summary.md
+      - run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Push pages to Codabench
+        env:
+          CODABENCH_TOKEN: ${{ secrets.CODABENCH_PUSH_TOKEN }}
+        run: python codabench/push_pages.py --apply --summary summary.md
+      - name: Keep the backup of the previous pages
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: codabench-backup-${{ github.run_id }}
+          path: codabench/backups/
+          if-no-files-found: ignore
+          retention-days: 90
+      - if: always()
+        run: test -f summary.md && cat summary.md >> "$GITHUB_STEP_SUMMARY" || true

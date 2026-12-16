@@ -1,0 +1,53 @@
+name: Codabench drift
+
+# Once a week, compare the live Codabench pages with codabench/pages/.
+# A difference means someone edited Codabench directly in the editor: an issue is opened (or updated)
+# so the change can be brought back into the repository (python codabench/push_pages.py --pull, then a PR).
+on:
+  schedule:
+    - cron: "41 6 * * 1"   # Mondays, 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare live pages with the repository
+        id: check
+        run: |
+          set +e
+          python codabench/push_pages.py --check > check.txt 2>&1
+          code=$?
+          cat check.txt
+          if [ $code -eq 0 ]; then echo "drift=false" >> "$GITHUB_OUTPUT"
+          elif grep -q "^Competition" check.txt; then echo "drift=true" >> "$GITHUB_OUTPUT"
+          else echo "::error::The check did not reach Codabench (see log above)"; exit 1
+          fi
+      - name: Open or update an issue
+        if: steps.check.outputs.drift == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          title="Codabench pages differ from the repository"
+          {
+            echo "The weekly check found pages that differ between Codabench and \`codabench/pages/\`."
+            echo "If the change on Codabench is intended, bring it into the repo and into RULES.md:"
+            echo '`python codabench/push_pages.py --pull`, then open a PR. Otherwise the next merge that touches codabench/ overwrites it.'
+            echo; echo '```'; cat check.txt; echo '```'
+            echo; echo "Run: ${{ github.server_url }}/$REPO/actions/runs/${{ github.run_id }}"
+          } > body.md
+          num=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$REPO" --body-file body.md
+          else
+            gh issue create --repo "$REPO" --title "$title" --body-file body.md
+          fi
