@@ -61,7 +61,7 @@
   const host = document.querySelector(".hero .wrap > div, .page-head .wrap");
   if (N && host && (!N.until || today <= d(N.until))) {
     const box = document.createElement("div");
-    box.className = "notice " + (N.type === "info" ? "info" : "warning");
+    box.className = "notice " + (["info", "alert"].includes(N.type) ? N.type : "warning");
     box.setAttribute("role", "status");
     box.innerHTML = `<span class="n-lab"><i aria-hidden="true"></i><span></span></span>${N.sub ? '<span class="n-sub"></span>' : ""}${N.text ? '<span class="n-det"></span>' : ""}`;
     box.querySelector(".n-lab span").textContent = N.title;

@@ -12,14 +12,13 @@ window.THORSYNTH = {
   registrationEnd: "2027-02-01",       // last day to request to join on Codabench (end of validation, 23:59 UTC)
   isbi: "https://biomedicalimaging.org/2027/",
   // Notice for participants, shown at the top of every page (above the title).
-  // type: "warning" (amber) or "info" (blue). Shown until the end of the day in `until` (UTC); set notice: null to hide it.
+  // type: "warning" (amber), "alert" (red) or "info" (blue). Shown until the end of the day in `until` (UTC); set notice: null to hide it.
   notice: {
-    type: "warning",
-    until: "2026-12-14",
-    title: "Training data release moved to 14 Dec",
-    sub: "Registration stays open until 1 Feb 2027",
-    text: "The training triplets will be available on 14 December 2026 instead of 9 December, to teams with an approved Data Use Agreement. All other dates are unchanged.",
-    link: { href: "rules.html#schedule", label: "See the full schedule" }
+    type: "alert",
+    title: "Hang tight: training data release on hold",
+    sub: "The challenge will be extended by as many days as the delay",
+    text: "The training data are ready, but their release is waiting for the final legal approval of the Data Use Agreement by our institution, which is taking longer than expected. We are doing our best to release the data as soon as possible and will announce it on the Codabench forum. We apologise for the inconvenience.",
+    link: { href: "https://www.codabench.org/competitions/18768/", label: "Follow updates on Codabench" }
   },
   todayNote: "Waiting for ISBI 2027 approval", // shown on the \"Today\" marker of the timeline
 
