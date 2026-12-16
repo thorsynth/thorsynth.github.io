@@ -16,8 +16,8 @@ window.THORSYNTH = {
   notice: {
     type: "alert",
     title: "Hang tight: training data release on hold",
-    sub: "The challenge will be extended by as many days as the delay",
-    text: "The training data are ready, but their release is waiting for the final legal approval of the Data Use Agreement by our institution, which is taking longer than expected. We are doing our best to release the data as soon as possible and will announce it on the Codabench forum. We apologise for the inconvenience.",
+    sub: "Phases will be extended to make up for the delay, within the fixed ISBI 2027 deadlines",
+    text: "The training data are ready, but their release is waiting for the final legal approval of the Data Use Agreement by our institution, which is taking longer than expected. We will release them as soon as the approval is granted, and all accepted participants will receive an email with the link to the Zenodo record. We will extend the challenge phases to make up for the delay, though still within the deadline set by ISBI 2027. Updates will be posted on the Codabench forum. Sorry for the wait.",
     link: { href: "https://www.codabench.org/competitions/18768/", label: "Follow updates on Codabench" }
   },
   todayNote: "Waiting for ISBI 2027 approval", // shown on the \"Today\" marker of the timeline
