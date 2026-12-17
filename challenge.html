@@ -64,16 +64,16 @@
     <div class="sec" id="data">
       <h2>Data</h2>
       <div>
-        <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>Native MRI grid</li><li>.nii.gz</li></ul>
-        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training CTs are rigidly aligned to the MRI, on the MRI grid. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
+        <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>Native data</li><li>.nii.gz</li></ul>
+        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training data are released in native form: MRI and CTs on their own grids, not aligned. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
         <div class="split" role="img" aria-label="Approximate split: 120 training, 15 validation, 45 test cases"><div class="tr">Training ~120</div><div class="va">15</div><div class="te">Test ~45</div></div>
         <div class="legend"><span>Proportions use the mid-point of each range</span></div>
         <div class="grid g3" style="gap:22px">
-          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>MRI (Dixon water image), both CTs rigidly aligned, MRI mask, overlap mask, metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
-          <article class="px pane"><div class="kicker">Validation</div><div class="big">~15</div><dl class="spec"><dt>You get</dt><dd>MRI and MRI mask</dd><dt>Release</dt><dd class="nowrap" data-date="Validation"></dd></dl></article>
+          <article class="px pane"><div class="kicker">Training</div><div class="big">110–130</div><dl class="spec"><dt>You get</dt><dd>Native data: MRI (Dixon water image, not cropped), Br40 and Bl60 CTs on their own grids, full metadata</dd><dt>Release</dt><dd class="nowrap" data-date="Training data"></dd></dl></article>
+          <article class="px pane"><div class="kicker">Validation</div><div class="big">~15</div><dl class="spec"><dt>You get</dt><dd>MRI (Dixon water image), cropped by the organizers</dd><dt>Release</dt><dd class="nowrap" data-date="Validation"></dd></dl></article>
           <article class="px pane"><div class="kicker">Test</div><div class="big">40–50</div><dl class="spec"><dt>You get</dt><dd>To be announced</dd><dt>Release</dt><dd data-date="Test"></dd></dl></article>
         </div>
-        <p class="note" style="margin-top:24px">Reference CTs and ROI masks of the validation and test sets are never released. The dataset is published on Zenodo and released on request, with a signed <a href="participate.html#register">Data Use Agreement</a>.</p>
+        <p class="note" style="margin-top:24px">Reference CTs and ROI masks of the validation and test sets are never released, and no masks are released for any set. The dataset is published on Zenodo and released on request, with a signed <a href="participate.html#register">Data Use Agreement</a>.</p>
       </div>
     </div>
 
@@ -81,21 +81,27 @@
       <h2>Registration</h2>
       <div>
         <p>No perfectly aligned CT exists for a thoracic MRI. MRI and CT are both acquired in a single inspiratory breath-hold, but some non-rigid misalignment remains (inspiration depth, cardiac motion, positioning).</p>
-        <h3>Training data</h3>
+        <h3>What you receive</h3>
         <ul class="clean">
-          <li>Br40 and Bl60 CTs are <b>rigidly aligned</b> to the MRI (the MRI is the fixed image) and resampled onto the <b>native MRI grid</b> (about 0.86 × 0.86 × 3 mm). The same rigid transform is applied to both kernels. The data are not resampled to 1 mm; you may resample them for training.</li>
-          <li>Before resampling, each CT is low-pass filtered in its native space (<b>anti-aliasing</b>), so that the much finer CT detail does not fold into spurious noise on the coarser MRI grid. Bl60 is resampled from its own native grid.</li>
-          <li>Everything you receive as model input is derived from the <b>MRI only</b> and prepared identically for training, validation and test: the Dixon <b>water</b> image, cropped around the body (20 mm margin) with unchanged intensities (no masking, bias-field correction or normalisation), and an <b>MRI mask</b> (<code>mri_mask</code>: body within the MRI field of view).</li>
-          <li>An <b>overlap mask</b> (<code>overlap_mask</code>), training only, marks where both MRI and CT have valid data (body on both, within both fields of view, without the CT table). Outside it the CTs are set to −1024 HU. Use it to restrict your loss.</li>
-          <li>A metadata file lists, for each case, acquisition details such as the MRI–CT interval.</li>
+          <li><b>Training data are native</b>, with no transformation applied: the Dixon <b>water</b> MRI with its full field of view (not cropped), the <b>Br40</b> CT and the <b>Bl60</b> CT, each on its own native grid. MRI and CTs are <b>not aligned</b> and not on a common grid: no registration, resampling, anti-aliasing, cropping or masking. Image headers (origin, direction, spacing) are kept from the acquisition.</li>
+          <li>A metadata file gives the <b>full acquisition metadata</b> of every case.</li>
+          <li><b>Validation and test inputs</b> are only the Dixon water MRI, <b>cropped around the body</b> by the organizers with the public crop code (20 mm margin), on its native grid, with unchanged intensities (no masking, bias-field correction or normalisation). No masks. This cropped MRI is the geometry of your sCT and the space where it is evaluated.</li>
+          <li>No registered, resampled or deformed training CTs are released, and no masks.</li>
         </ul>
-        <h3 style="margin-top:24px">Deformable registration</h3>
-        <p>No deformed training CTs are released. The public pre-processing code includes a recommended deformable registration (elastix B-spline, adapted from SynthRAD2025) that you can run on the training data if you want deformably aligned pairs.</p>
+        <h3 style="margin-top:24px">Recommended pipeline</h3>
+        <p>The public pre-processing code contains the organizers' own choices and runs as is. Use it unchanged to get the recommended training pairs, or change any step.</p>
+        <ol style="padding-left:1.4em;margin:0 0 1em">
+          <li><b>Crop</b> the MRI around the body. This is the exact code used to crop the validation and test MRIs: run it so that your training MRIs have the same field of view as the inputs you get at inference.</li>
+          <li><b>Rigid alignment</b> of Br40 and Bl60 to the MRI (the MRI is the fixed image), with one rigid transform for both kernels.</li>
+          <li><b>Anti-aliasing</b> of each CT in its native space, so that the much finer CT detail does not fold into spurious noise on the coarser MRI grid, then <b>resampling</b> onto the native MRI grid (about 0.86 × 0.86 × 3 mm). Bl60 is resampled from its own native grid.</li>
+          <li>Optional <b>deformable registration</b> (elastix B-spline, adapted from SynthRAD2025), with a ready-to-use example and practical notes.</li>
+          <li><b>Masks</b> (helper): extraction of an MRI mask (<code>mri_mask</code>: body within the MRI field of view) and, once the CTs are aligned to the MRI (after step 2, step 4 or your own registration), an overlap mask (<code>overlap_mask</code>: body on both, within both fields of view, without the CT table). Recommended for training: set the CTs to −1024 HU outside <code>overlap_mask</code> and restrict your loss to it.</li>
+        </ol>
         <h3 style="margin-top:24px">Your choices</h3>
         <ul class="clean">
-          <li>You are free to use <b>any registration</b> to build your training pairs, or none, starting from the released rigid pairs. The public code includes a ready-to-use deformable example and practical notes. State the registration you used in your method description.</li>
-          <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input MRI</b>: size, spacing, origin and direction.</li>
-          <li>The pre-processing code (rigid registration, anti-aliasing and the recommended deformable registration) is public, so you can see exactly how the training pairs were built. The evaluation code will follow, so you can compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
+          <li>You may change or skip <b>any step</b>: cropping, registration (any, or none), interpolation, resampling, masks. State your choices in your method description.</li>
+          <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input validation or test MRI</b>: size, spacing, origin and direction.</li>
+          <li>The evaluation code will follow the pre-processing code, so you can compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
         </ul>
       </div>
     </div>
