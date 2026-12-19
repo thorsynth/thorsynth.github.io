@@ -52,12 +52,13 @@
       <div>
         <p>The same MRI is the input for both tracks; only the target reconstruction kernel changes. Teams may enter one or both, and each track is ranked separately.</p>
         <div class="grid g2" style="gap:24px">
-          <article class="px pane"><div class="kicker">Track 1</div><div class="big">Br40</div><h3>Mediastinal kernel</h3>
+          <article class="px pane"><div class="kicker">Track 1</div><div class="big">Br40<sup>*</sup></div><h3>Mediastinal kernel</h3>
             <dl class="spec"><dt>Focus</dt><dd>Soft tissue, vessels, mediastinum, thymus</dd><dt>Texture</dt><dd>Smooth, low noise</dd><dt>Typical window</dt><dd class="nowrap">W 400 / L 40</dd></dl></article>
-          <article class="px pane"><div class="kicker">Track 2</div><div class="big">Bl60</div><h3>Lung kernel</h3>
+          <article class="px pane"><div class="kicker">Track 2</div><div class="big">Bl60<sup>*</sup></div><h3>Lung kernel</h3>
             <dl class="spec"><dt>Focus</dt><dd>Lung parenchyma, airways, bone</dd><dt>Texture</dt><dd>Sharp, high frequency</dd><dt>Typical window</dt><dd class="nowrap">W 1500 / L −600</dd></dl></article>
         </div>
         <p class="small" style="margin-top:14px">Windows are given for orientation only. Metrics are computed on the full HU range.</p>
+        <p class="small">* In a few cases the target kernel differs slightly, depending on the clinical protocol: Bl56 instead of Bl60 in 14 cases (slightly smoother), Br44 instead of Br40 in one case (slightly sharper). The reconstruction details of every case are in its JSON metadata file.</p>
       </div>
     </div>
 
@@ -65,7 +66,7 @@
       <h2>Data</h2>
       <div>
         <ul class="chips"><li>150–200 triplets</li><li>3T Dixon MRI</li><li>PCCT Br40 + Bl60</li><li>Native data</li><li>.nii.gz</li></ul>
-        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60). Training data are released in native form: MRI and CTs on their own grids, not aligned. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
+        <p>Each case is a triplet: a 3T Dixon MRI plus two PCCT reconstructions of the same acquisition (Br40 and Bl60; see the kernel note under <a href="#tracks">Tracks</a>). Training data are released in native form: MRI and CTs on their own grids, not aligned. Images come from IRCCS San Raffaele Hospital, Milan, and are fully anonymised.</p>
         <div class="split" role="img" aria-label="Approximate split: 120 training, 15 validation, 45 test cases"><div class="tr">Training ~120</div><div class="va">15</div><div class="te">Test ~45</div></div>
         <div class="legend"><span>Proportions use the mid-point of each range</span></div>
         <div class="grid g3" style="gap:22px">
