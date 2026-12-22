@@ -102,7 +102,7 @@
         <ul class="clean">
           <li>You may change or skip <b>any step</b>: cropping, registration (any, or none), interpolation, resampling, masks. State your choices in your method description.</li>
           <li>Pre-processing of the input MRI is free (normalisation, bias-field correction, cropping, resampling), but every submitted sCT must have the <b>geometry of the input validation or test MRI</b>: size, spacing, origin and direction.</li>
-          <li>The evaluation code will follow the pre-processing code, so you can compute the metrics locally on part of the training set. <a data-link="github" href="#">Code on GitHub</a></li>
+          <li>The metrics code will be published on GitHub, so you can compute MAE, |ME|, SSIM and ROI scores locally on part of the training set. Official validation and test scores are computed by the organizers. <a data-link="github" href="#">Code on GitHub</a></li>
         </ul>
       </div>
     </div>
@@ -111,9 +111,9 @@
       <h2>Evaluation</h2>
       <div>
         <h3>Reference CTs</h3>
-        <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>two deformable registrations (DIR A and DIR B)</b>, whose methods and parameters are published after the test phase. Each metric is computed against both references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
+        <p>For every validation and test case, the real CT is brought into the MRI space by the organizers with <b>three deformable registrations</b>, whose methods and parameters are published after the test phase. Each metric is computed against all three references and <b>averaged</b>. Registrations are applied only to the real CT, never to your sCT.</p>
         <h3 style="margin-top:28px">Global metrics</h3>
-        <p>Computed separately for each track on the full HU range: inside the overlap of the MRI and reference CT body masks for Track 1 and inside the lung mask for Track 2, only where the two references agree (confidence mask).</p>
+        <p>Computed separately for each track on the full HU range, on the MRI grid. Track 1 uses the overlap of the MRI and reference-CT body masks. Track 2 uses the lung mask. Official masks are segmented once on the original CT, warped to the MRI grid with each of the three registrations, and combined by majority vote: a voxel is kept if it belongs to the mask in at least two of the three warped masks. Validation and test masks are not released.</p>
         <div class="grid g3" style="gap:20px">
           <div class="px metric"><div class="abbr">MAE</div><p>Mean absolute error in HU, voxel-wise accuracy</p><span class="dir">lower is better</span></div>
           <div class="px metric"><div class="abbr">ME</div><p>Mean signed error in HU, systematic bias (ranked on its absolute value)</p><span class="dir">closer to 0 is better</span></div>
@@ -121,11 +121,14 @@
         </div>
         <p class="small" style="margin-top:14px">PSNR and the Pearson correlation of HU values are reported for reference only and do not enter the ranking.</p>
         <h3 style="margin-top:32px">Region-of-interest metrics</h3>
-        <p>For each region, the HU distribution of the synthetic CT is compared with the reference through the absolute difference of the regional mean and of the 10th, 50th and 90th percentiles. Regions are drawn from the tissues that carry the opportunistic biomarkers. They are segmented by the organizers on both reference CTs, keeping only voxels that belong to the structure in both, and are never released. ROI metrics also include a variant that does not depend on registration: the sCT and the real CT are segmented independently and their HU distributions are compared. You do not need to produce any segmentation.</p>
-        <ul class="chips"><li>Lung parenchyma</li><li>Ascending aorta</li><li>Thymus</li><li>Bone</li><li>Adipose tissue</li><li>Skeletal muscle</li></ul>
+        <p>For each region, the HU distribution of the synthetic CT is compared with the reference CT through the absolute difference of the regional mean and of the 10th, 50th and 90th percentiles. The ranking score of that region is the mean of these four absolute errors. Regions depend on the track. ROIs are segmented once on the original CT, warped to the MRI grid with the three registrations, combined by majority vote, and never released. Body, lung, bone, aorta, adipose tissue and skeletal muscle are obtained with TotalSegmentator on the original CT. Thymus is segmented semi-automatically and reviewed by a radiologist; the starting method will be published later. You do not need to produce or submit any segmentation.</p>
+        <p class="small" style="margin-top:14px"><b>Track 1 · Br40</b></p>
+        <ul class="chips"><li>Aorta</li><li>Adipose tissue</li><li>Skeletal muscle</li><li>Thymus</li></ul>
+        <p class="small" style="margin-top:14px"><b>Track 2 · Bl60</b></p>
+        <ul class="chips"><li>Lung parenchyma</li><li>Bone</li></ul>
         <h3 style="margin-top:28px">Ranking</h3>
-        <p>For each track, teams are ranked on every metric; the final position is the <b>aggregated rank</b> across metrics. Teams whose scores differ by less than the disagreement between the two references are ranked as <b>tied</b>, using a bootstrap over patients. Metric weights and the exact tie rules are published before the validation phase. Further analyses, such as agreement on clinical biomarkers, are reported in the challenge paper and do not affect the ranking.</p>
-        <p class="note warn" style="margin-top:20px"><b>Known limitation.</b> The reference is a registered CT, not a perfect ground truth: residual registration errors are expected, especially at the pleura, diaphragm and heart borders. Averaging over two references, the confidence mask, the registration-free ROI variant and the tie rule limit their effect on the ranking. The challenge paper will report whether the ranking depends on the reference used.</p>
+        <p>For each track, ranking uses <b>RankThenMean</b>. The ranking metrics are MAE, |ME|, SSIM and one score per ROI of that track. For each ranking metric, the mean over patients is computed and teams are ranked on that metric. The final position is the mean of these ranks. PSNR and Pearson are reported only and do not enter the ranking. Exact tie rules are published before the validation phase. Further analyses, such as agreement on clinical biomarkers, are reported in the challenge paper and do not affect the ranking.</p>
+        <p class="note warn" style="margin-top:20px"><b>Known limitation.</b> The reference is a registered CT, not a perfect ground truth: residual registration errors are expected, especially at the pleura, diaphragm and heart borders. Averaging over three deformable references, majority-vote masks and the tie rule limit their effect on the ranking. The challenge paper will report whether the ranking depends on the reference used.</p>
       </div>
     </div>
   </div></section>
