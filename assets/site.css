@@ -266,7 +266,7 @@ details p { margin: 10px 0 0 28px; }
 
 .split { display: flex; height: 54px; gap: 4px; margin: 10px 0 8px; }
 .split div { display: flex; align-items: center; padding: 0 12px; color: #fff; font-weight: 600; font-size: 14.5px; white-space: nowrap; overflow: hidden; }
-.split .tr { flex: 120; background: var(--blue); }
+.split .tr { flex: 108; background: var(--blue); }
 .split .va { flex: 15; background: var(--cyan); color: var(--ink); justify-content: center; padding: 0; }
 .split .te { flex: 45; background: var(--night); }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--ink-2); margin-bottom: 22px; }

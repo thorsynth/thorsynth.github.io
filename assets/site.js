@@ -27,7 +27,7 @@
   const ann = next
     ? (launched
         ? `<b>${next.label}</b>: ${next.text.charAt(0).toLowerCase() + next.text.slice(1)} on <span class="nowrap">${fmt(next.date)}</span>. <a href="participate.html">Participant guide</a>`
-        : `Registration opens on Codabench on <b class="nowrap">${fmt(T[0].date)}</b>. Data access requires a signed Data Use Agreement. <a href="participate.html#register">How to register</a>`)
+        : `Registration opens on Codabench on <b class="nowrap">${fmt(T[0].date)}</b>. Data access requires a signed Data Access Agreement. <a href="participate.html#register">How to register</a>`)
     : `ThorSynth 2027 is closed. Thank you to all participating teams.`;
   const header = `
     <div class="announce" role="note">${ann}</div>
